@@ -1,5 +1,6 @@
 import pandas as pd
 
+def extract_phrm(path):
+    a = pd.read_csv(path)
+    return a
 
-def read_fact_csv(path):
-    return pd.read_csv(path)
