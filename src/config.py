@@ -9,3 +9,25 @@ LOG = PROJECT_ROOT / "logs" / "log.txt"
 DIM_BENE_VIEW = PROJECT_ROOT / "notebooks" / "dim_bene_view.csv"
 FACT_IN_VIEW = PROJECT_ROOT / "notebooks" / "fact_in_view.csv"
 FACT_OU_VIEW = PROJECT_ROOT / "notebooks" / "fact_ou_view.csv"
+RACE_MAPPING = {
+        0: "Unknown",
+        1: "White",
+        2: "Black",
+        3: "Other",
+        4: "Asian",
+        5: "Hispanic",
+        6: "North American Native"
+}
+RENALDISEASE_MAPPING = {
+    "0": "No end-stage renal disease",
+    "Y": "Has end-stage renal disease"
+}
+GENDER_MAPPING = {
+    0: "Unknown",
+    1: "Male",
+    2: "Female"
+}
+CHRONICDISEASE_MAPPING = {
+    1: "yes",
+    2: "no"
+}

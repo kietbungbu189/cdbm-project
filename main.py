@@ -13,6 +13,13 @@ from src.load import export_csv
 from src.config import DIM_BENE_VIEW
 from src.config import FACT_IN_VIEW
 from src.config import FACT_OU_VIEW
+from src.analytics import data_profiling
+from src.transform import remap_categorical
+from src.config import GENDER_MAPPING
+from src.config import RACE_MAPPING
+from src.config import RENALDISEASE_MAPPING
+from src.config import CHRONICDISEASE_MAPPING
+from src.analytics import investigate_erasedbypandas
 
 def main():
 
@@ -45,6 +52,16 @@ def main():
 #        print(f"type: {type(table)}")
 #        print(f"missing value: {table.isna().sum()}")
 
+#validate
+    sus_columns1 = investigate_erasedbypandas(dim_bene, RAW_CSV_BE, 'BeneID')
+    print(sus_columns1)
+    sus_columns2 = investigate_erasedbypandas(dim_pro, RAW_CSV_PR, 'Provider')
+    print(sus_columns2)
+    sus_columns3 = investigate_erasedbypandas(fact_in, RAW_CSV_IN, 'ClaimID')
+    print(sus_columns3)
+    sus_columns4 = investigate_erasedbypandas(fact_ou, RAW_CSV_OU, 'ClaimID')
+    print(sus_columns4)
+
 #3Datetime:
 #3.1 dim_beneficiary
     dim_bene = clean_table(dim_bene, columns_datetime=['dob', 'dod'])
@@ -54,11 +71,47 @@ def main():
     fact_ou = clean_table(fact_ou, columns_datetime=['claimstartdt', 'claimenddt'])
 
 #testview
-    export_csv(fact_ou, FACT_OU_VIEW)
-    print(f"date type {fact_ou.dtypes}")
+#    export_csv(fact_ou, FACT_OU_VIEW)
+#    print(f"data type {fact_ou.dtypes}")
 
 #4Categorical encoding
-    
+#4.1 data inspect/data profiling
+    columns_categorical_main = [
+        "gender",
+        "race",
+        "state",
+        "county",
+        "renaldiseaseindicator"
+    ]
+    columns_categorical_main2 = [
+        "chroniccond_alzheimer",
+        "chroniccond_heartfailure",
+        "chroniccond_kidneydisease",
+        "chroniccond_cancer",
+        "chroniccond_obstrpulmonary",
+        "chroniccond_depression",
+        "chroniccond_diabetes",
+        "chroniccond_ischemicheart",
+        "chroniccond_osteoporasis",
+        "chroniccond_rheumatoidarthritis",
+        "chroniccond_stroke"
+    ]
+    data_profiling(dim_bene, columns_categorical_main)
+#4.2 categorical remap
+    dim_bene = remap_categorical(dim_bene, ['gender'], GENDER_MAPPING)
+    dim_bene = remap_categorical(dim_bene, ['race'], RACE_MAPPING)
+    dim_bene = remap_categorical(dim_bene, ['renaldiseaseindicator'], RENALDISEASE_MAPPING)
+#4.3 verify categorical remap
+    data_profiling(dim_bene, columns_categorical_main)
+#4.4 apply
+    dim_bene = clean_table(dim_bene, columns_categorical=columns_categorical_main)
+#4.5 validate again
+    data_profiling(dim_bene, columns_categorical_main)
+#4.6 apply for the rest
+    dim_bene = remap_categorical(dim_bene, columns_categorical_main2, CHRONICDISEASE_MAPPING)
+    dim_bene = clean_table(dim_bene, columns_categorical=columns_categorical_main2)
+    data_profiling(dim_bene, columns_categorical_main2)
+
 
 if __name__ == "__main__":
     main()

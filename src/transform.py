@@ -33,7 +33,8 @@ def clean_table(
     columns_numeric_float=None,
     columns_numeric_int=None,
     columns_string=None,
-    columns_datetime=None
+    columns_datetime=None,
+    columns_categorical=None
 ):
 
     table = table.copy()
@@ -108,4 +109,16 @@ def clean_table(
             if not (~this_is_to_do3).all(axis=0):
                 raise ValueError("error")
             table[column] = converted
+    if columns_categorical:
+        for column in columns_categorical:
+            table[column] = table[column].astype("category")
+    return table
+
+def remap_categorical(table, target_columns, mapping):
+    table = table.copy()
+    this_is_to_do = table[target_columns].isna() | table[target_columns].isin(mapping.keys())
+    if not this_is_to_do.all().all():
+        raise ValueError("invalid values for remapping")
+    for column in target_columns:
+        table[column] = table[column].replace(mapping)
     return table
