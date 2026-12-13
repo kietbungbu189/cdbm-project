@@ -9,6 +9,7 @@ LOG = PROJECT_ROOT / "logs" / "log.txt"
 DIM_BENE_VIEW = PROJECT_ROOT / "notebooks" / "dim_bene_view.csv"
 FACT_IN_VIEW = PROJECT_ROOT / "notebooks" / "fact_in_view.csv"
 FACT_OU_VIEW = PROJECT_ROOT / "notebooks" / "fact_ou_view.csv"
+STAGING_PARQUET_BE = PROJECT_ROOT / "data" / "staging" / "dim_beneficiary.parquet"
 RACE_MAPPING = {
         0: "Unknown",
         1: "White",
