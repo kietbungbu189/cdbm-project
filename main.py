@@ -33,7 +33,7 @@ from src.config import GEOGRAPHICAL_CODE_MAPPING
 def main():
 
 #1 establish work
-    dim_bene = extract_phrm(RAW_CSV_BE)
+    dim_bene = extract_phrm(RAW_CSV_BE, dtype_mapping=GEOGRAPHICAL_CODE_MAPPING)
     dim_pro = extract_phrm(RAW_CSV_PR)
     fact_in = extract_phrm(RAW_CSV_IN, dtype_mapping=CLINICAL_CODE_MAPPING)
     fact_ou = extract_phrm(RAW_CSV_OU, dtype_mapping=CLINICAL_CODE_MAPPING)
@@ -140,13 +140,9 @@ def main():
         "clmprocedurecode_5",
         "clmprocedurecode_6"
     ]
-    columns_string_main2 = [
-        "state",
-        "county"
-    ]
+    
     fact_ou = clean_table(fact_ou, columns_string=columns_string_main)
     fact_in = clean_table(fact_in, columns_string=columns_string_main)
-    dim_bene = remap_categorical(dim_bene, columns_string_main2, GEOGRAPHICAL_CODE_MAPPING)
 
 #AFTER ALL CLEANING: test parquet
     export_parquet(dim_bene, STAGING_PARQUET_BE)
