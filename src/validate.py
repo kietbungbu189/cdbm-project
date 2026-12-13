@@ -1,7 +1,5 @@
 import pandas as pd
-import numpy as np
-import math
-from src.analytics import data_profiling
+import csv
 
 def connect_tables(left_table, right_table, key_in_left_table, key_in_right_table):
     if not right_table[key_in_right_table].is_unique:

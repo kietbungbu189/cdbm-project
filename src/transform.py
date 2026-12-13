@@ -64,11 +64,8 @@ def clean_table(
     if columns_string:
         for column in columns_string:
             table[column] = table[column].astype("string").str.strip()
-        if cleaning_map:
-            table[column] = table[column].replace(cleaning_map)
-    elif columns_string:
-        for column in columns_string:
-            table[column] = table[column].astype("string").str.strip()
+            if cleaning_map:
+                table[column] = table[column].replace(cleaning_map)
 
 #method 2:
 #    cleanned_schools = []
