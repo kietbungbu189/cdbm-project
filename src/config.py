@@ -10,6 +10,9 @@ DIM_BENE_VIEW = PROJECT_ROOT / "notebooks" / "dim_bene_view.csv"
 FACT_IN_VIEW = PROJECT_ROOT / "notebooks" / "fact_in_view.csv"
 FACT_OU_VIEW = PROJECT_ROOT / "notebooks" / "fact_ou_view.csv"
 STAGING_PARQUET_BE = PROJECT_ROOT / "data" / "staging" / "dim_beneficiary.parquet"
+STAGING_PARQUET_PR = PROJECT_ROOT / "data" / "staging" / "dim_provier_fraud.parquet"
+STAGING_PARQUET_IN = PROJECT_ROOT / "data" / "staging" / "fact_claims_inpatient.parquet"
+STAGING_PARQUET_OU = PROJECT_ROOT / "data" / "staging" / "fact_claims_outpatient.parquet"
 RACE_MAPPING = {
         0: "Unknown",
         1: "White",

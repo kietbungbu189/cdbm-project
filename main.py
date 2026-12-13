@@ -138,10 +138,10 @@ def main():
     fact_in = clean_table(fact_in, columns_string=columns_string_main)
 
 #5.1 test parquet
-    dim_bene2 = extract_phrm_convertparquet(dim_bene)
-    dim_pro2 = extract_phrm_convertparquet(dim_pro)
-    fact_in2 = extract_phrm_convertparquet(fact_in)
-    fact_ou2 = extract_phrm_convertparquet(fact_ou)
+    dim_bene2 = extract_phrm_convertparquet(STAGING_PARQUET_BE)
+#    dim_pro2 = extract_phrm_convertparquet(dim_pro)
+#    fact_in2 = extract_phrm_convertparquet(fact_in)
+#    fact_ou2 = extract_phrm_convertparquet(fact_ou)
 if __name__ == "__main__":
     main()
 
