@@ -43,3 +43,7 @@ CLINICAL_CODE_MAPPING.update( {
     f"ClmProcedureCode_{i}": "string"
     for i in range(1, 7)
 })
+GEOGRAPHICAL_CODE_MAPPING = {
+    "State": "string",
+    "County": "string"
+}

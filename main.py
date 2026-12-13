@@ -28,6 +28,7 @@ from src.config import STAGING_PARQUET_IN
 from src.config import STAGING_PARQUET_OU
 from src.load import export_parquet
 from src.validate import investigate_erasedbypandas2
+from src.config import GEOGRAPHICAL_CODE_MAPPING
 
 def main():
 
@@ -139,8 +140,13 @@ def main():
         "clmprocedurecode_5",
         "clmprocedurecode_6"
     ]
+    columns_string_main2 = [
+        "state",
+        "county"
+    ]
     fact_ou = clean_table(fact_ou, columns_string=columns_string_main)
     fact_in = clean_table(fact_in, columns_string=columns_string_main)
+    dim_bene = remap_categorical(dim_bene, columns_string_main2, GEOGRAPHICAL_CODE_MAPPING)
 
 #AFTER ALL CLEANING: test parquet
     export_parquet(dim_bene, STAGING_PARQUET_BE)
