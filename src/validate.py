@@ -82,6 +82,7 @@ def investigate_erasedbypandas2(table, table_link_table, unique_key_investigate_
     table_raw = table_link_table
     if not table_validation(table, table_raw, unique_key_investigate_erasedbypandas):
         raise ValueError("data drifting")
+    table_raw = table_raw.loc[:, table.columns]
 #Method 1
     this_is_to_do = (table_raw.isna()) != (table.isna())
     this_is_to_do2 = (table_raw.notna()) & (table.notna()) & (table_raw!=table) 

@@ -140,7 +140,7 @@ def main():
         "clmprocedurecode_5",
         "clmprocedurecode_6"
     ]
-    
+
     fact_ou = clean_table(fact_ou, columns_string=columns_string_main)
     fact_in = clean_table(fact_in, columns_string=columns_string_main)
 
@@ -153,7 +153,21 @@ def main():
     dim_pro2 = extract_from_parquet(STAGING_PARQUET_PR)
     fact_in2 = extract_from_parquet(STAGING_PARQUET_IN)
     fact_ou2 = extract_from_parquet(STAGING_PARQUET_OU)
-    investigate_erasedbypandas2(table=dim_bene, table_link_table=dim_bene2, unique_key_investigate_erasedbypandas='beneid')
+#investigate
+    missing1, changed1, dtype_changed1 = investigate_erasedbypandas2(table=dim_bene, table_link_table=dim_bene2, unique_key_investigate_erasedbypandas='beneid')
+    print("Missing-value changes:", missing1.columns.tolist())
+    print("Value changes:", changed1.columns.tolist())
+    print("Dtype changes:", dtype_changed1.columns.tolist())
+#validate
+    if len(missing1.columns) > 0:
+        raise ValueError("Missing-value integrity violated")
+
+    if len(changed1.columns) > 0:
+        raise ValueError("Value integrity violated")
+
+    if len(dtype_changed1.columns) > 0:
+        raise ValueError("Data type integrity violated")
+
     investigate_erasedbypandas2(table=dim_pro, table_link_table=dim_pro2, unique_key_investigate_erasedbypandas='provider')
     investigate_erasedbypandas2(table=fact_in, table_link_table=fact_in2, unique_key_investigate_erasedbypandas='claimid')
     investigate_erasedbypandas2(table=fact_ou, table_link_table=fact_ou2, unique_key_investigate_erasedbypandas='claimid')
