@@ -105,6 +105,11 @@ def main():
         "chroniccond_rheumatoidarthritis",
         "chroniccond_stroke"
     ]
+    columns_categorical_main_transform = [
+        "gender",
+        "race",
+        "renaldiseaseindicator"
+    ]
     data_profiling(dim_bene, columns_categorical_main)
 #4.2 categorical remap
     dim_bene = remap_categorical(dim_bene, ['gender'], GENDER_MAPPING)
@@ -113,7 +118,7 @@ def main():
 #4.3 verify categorical remap
     data_profiling(dim_bene, columns_categorical_main)
 #4.4 apply
-    dim_bene = clean_table(dim_bene, columns_categorical=columns_categorical_main)
+    dim_bene = clean_table(dim_bene, columns_categorical=columns_categorical_main_transform)
 #4.5 validate again
     data_profiling(dim_bene, columns_categorical_main)
 #4.6 apply for the rest
