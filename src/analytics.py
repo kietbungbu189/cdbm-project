@@ -52,12 +52,15 @@ def investigate_erasedbypandas(table, table_link, unique_key_investigate_erasedb
 #        if row.any():
 #            print(index)
 #    print(this_is_to_do.sum(axis=0))
+    print(this_is_to_do2.sum(axis=0))
 #1.2
-    suspected_columns = table.loc[:,this_is_to_do.any(axis=0)]    
-    for column in suspected_columns.columns:
+    suspected_columns = table.loc[:,this_is_to_do.any(axis=0)] 
+    suspected_columns2 = table.loc[:,this_is_to_do2.any(axis=0)]   
+    for column in suspected_columns2.columns:
         print(column)
-        audit = table_raw.loc[this_is_to_do[column], column]
-        print(audit.value_counts())
+        audit1 = table_raw.loc[this_is_to_do2[column], column].rename(f"raw{column}")
+        audit2 = table.loc[this_is_to_do2[column], column].rename(f"converted{column}")
+        print(pd.concat([audit1, audit2], axis=1).value_counts())
 #Method 2
 #    raw_blanks = (table_raw == "").sum(axis=0)
 #    pandas_blanks = (table.isna()).sum(axis=0)
