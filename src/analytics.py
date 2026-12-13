@@ -46,6 +46,7 @@ def investigate_erasedbypandas(table, table_link, unique_key_investigate_erasedb
         raise ValueError("data drifting")
 #Method 1
     this_is_to_do = (table_raw != "") & (table.isna())
+    this_is_to_do2 = (table_raw != "") & (table.notna()) & (table_raw!=table.astype("str")) 
 #1.1
 #    for index, row in this_is_to_do.iterrows():
 #        if row.any():
