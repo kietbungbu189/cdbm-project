@@ -55,7 +55,7 @@ def investigate_erasedbypandas(table, table_link, unique_key_investigate_erasedb
     suspected_columns = table.loc[:,this_is_to_do.any(axis=0)]    
     for column in suspected_columns.columns:
         print(column)
-        audit = table_raw.loc[this_is_to_do[column]]
+        audit = table_raw.loc[this_is_to_do[column], column]
         print(audit.value_counts())
 #Method 2
 #    raw_blanks = (table_raw == "").sum(axis=0)
