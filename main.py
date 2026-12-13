@@ -23,6 +23,9 @@ from src.validate import investigate_erasedbypandas
 from src.config import CLINICAL_CODE_MAPPING
 from src.extract import extract_from_parquet
 from src.config import STAGING_PARQUET_BE
+from src.config import STAGING_PARQUET_PR
+from src.config import STAGING_PARQUET_IN
+from src.config import STAGING_PARQUET_OU
 from src.load import export_parquet
 from src.validate import investigate_erasedbypandas2
 
@@ -141,11 +144,18 @@ def main():
 
 #AFTER ALL CLEANING: test parquet
     export_parquet(dim_bene, STAGING_PARQUET_BE)
+    export_parquet(dim_pro, STAGING_PARQUET_PR)
+    export_parquet(fact_ou, STAGING_PARQUET_OU)
+    export_parquet(fact_in, STAGING_PARQUET_IN)
     dim_bene2 = extract_from_parquet(STAGING_PARQUET_BE)
-    investigate_erasedbypandas2(table=dim_bene, table_link_table=dim_bene2, unique_key_investigate_erasedbypandas='beneid', )
-#    dim_pro2 = extract_phrm_convertparquet(dim_pro)
-#    fact_in2 = extract_phrm_convertparquet(fact_in)
-#    fact_ou2 = extract_phrm_convertparquet(fact_ou)
+    dim_pro2 = extract_from_parquet(STAGING_PARQUET_PR)
+    fact_in2 = extract_from_parquet(STAGING_PARQUET_IN)
+    fact_ou2 = extract_from_parquet(STAGING_PARQUET_OU)
+    investigate_erasedbypandas2(table=dim_bene, table_link_table=dim_bene2, unique_key_investigate_erasedbypandas='beneid')
+    investigate_erasedbypandas2(table=dim_pro, table_link_table=dim_pro2, unique_key_investigate_erasedbypandas='provider')
+    investigate_erasedbypandas2(table=fact_in, table_link_table=fact_in2, unique_key_investigate_erasedbypandas='claimid')
+    investigate_erasedbypandas2(table=fact_ou, table_link_table=fact_ou2, unique_key_investigate_erasedbypandas='claimid')
+
 if __name__ == "__main__":
     main()
 

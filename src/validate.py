@@ -85,7 +85,7 @@ def investigate_erasedbypandas2(table, table_link_table, unique_key_investigate_
 #Method 1
     this_is_to_do = (table_raw.isna()) != (table.isna())
     this_is_to_do2 = (table_raw.notna()) & (table.notna()) & (table_raw!=table) 
-    this_is_to_do3 = table.dtypes != table.dtypes
+    this_is_to_do3 = table.dtypes != table_raw.dtypes
 #1.1
     for index, row in this_is_to_do.iterrows():
         if row.any():
