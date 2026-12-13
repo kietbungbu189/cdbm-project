@@ -31,3 +31,11 @@ CHRONICDISEASE_MAPPING = {
     1: "yes",
     2: "no"
 }
+CLINICAL_CODE_MAPPING = {
+    f"ClmDianogsisCode_{i}": "string"
+    for i in range(1, 11)
+}
+CLINICAL_CODE_MAPPING.update( {
+    f"ClmProcedureCode_{i}": "string"
+    for i in range(1, 7)
+})

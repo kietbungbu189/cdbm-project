@@ -20,14 +20,15 @@ from src.config import RACE_MAPPING
 from src.config import RENALDISEASE_MAPPING
 from src.config import CHRONICDISEASE_MAPPING
 from src.analytics import investigate_erasedbypandas
+from src.config import CLINICAL_CODE_MAPPING
 
 def main():
 
 #1 establish work
-    dim_bene = extract_phrm(RAW_CSV_BE)
-    dim_pro = extract_phrm(RAW_CSV_PR)
-    fact_in = extract_phrm(RAW_CSV_IN)
-    fact_ou = extract_phrm(RAW_CSV_OU)
+    dim_bene = extract_phrm(RAW_CSV_BE, dtype_mapping=CLINICAL_CODE_MAPPING)
+    dim_pro = extract_phrm(RAW_CSV_PR, dtype_mapping=CLINICAL_CODE_MAPPING)
+    fact_in = extract_phrm(RAW_CSV_IN, dtype_mapping=CLINICAL_CODE_MAPPING)
+    fact_ou = extract_phrm(RAW_CSV_OU, dtype_mapping=CLINICAL_CODE_MAPPING)
 
 #2 identifiers - ID's
     keyd1=keyf11=keyf21='BeneID'
@@ -95,13 +96,6 @@ def main():
         "chroniccond_osteoporasis",
         "chroniccond_rheumatoidarthritis",
         "chroniccond_stroke"
-    ]
-    columns_categorical_main = [
-        "gender",
-        "race",
-        "state",
-        "county",
-        "renaldiseaseindicator"
     ]
     data_profiling(dim_bene, columns_categorical_main)
 #4.2 categorical remap
