@@ -96,6 +96,13 @@ def main():
         "chroniccond_rheumatoidarthritis",
         "chroniccond_stroke"
     ]
+    columns_categorical_main = [
+        "gender",
+        "race",
+        "state",
+        "county",
+        "renaldiseaseindicator"
+    ]
     data_profiling(dim_bene, columns_categorical_main)
 #4.2 categorical remap
     dim_bene = remap_categorical(dim_bene, ['gender'], GENDER_MAPPING)
@@ -112,7 +119,27 @@ def main():
     dim_bene = clean_table(dim_bene, columns_categorical=columns_categorical_main2)
     data_profiling(dim_bene, columns_categorical_main2)
 
-
+#5string 
+    columns_string_main = [
+        "clmdiagnosiscode_1",
+        "clmdiagnosiscode_2",
+        "clmdiagnosiscode_3",
+        "clmdiagnosiscode_4",
+        "clmdiagnosiscode_5",
+        "clmdiagnosiscode_6",
+        "clmdiagnosiscode_7",
+        "clmdiagnosiscode_8",
+        "clmdiagnosiscode_9",
+        "clmdiagnosiscode_10",
+        "clmprocedurecode_1",
+        "clmprocedurecode_2",
+        "clmprocedurecode_3",
+        "clmprocedurecode_4",
+        "clmprocedurecode_5",
+        "clmprocedurecode_6"
+    ]
+    fact_ou = clean_table(fact_ou, columns_string=columns_string_main)
+    fact_in = clean_table(fact_in, columns_string=columns_string_main)
 if __name__ == "__main__":
     main()
 

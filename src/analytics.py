@@ -66,5 +66,5 @@ def investigate_erasedbypandas(table, table_link, unique_key_investigate_erasedb
 #    pandas_blanks = (table.isna()).sum(axis=0)
 #:, + axis=0 compare each column from 1 to the next 
 #    suspected_columns = table.loc[:,raw_blanks<pandas_blanks]
-    return suspected_columns
+    return suspected_columns, suspected_columns2
 
