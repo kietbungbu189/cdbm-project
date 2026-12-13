@@ -23,6 +23,7 @@ from src.validate import investigate_erasedbypandas
 from src.config import CLINICAL_CODE_MAPPING
 from src.extract import extract_from_parquet
 from src.config import STAGING_PARQUET_BE
+from src.load import export_parquet
 
 def main():
 
@@ -138,6 +139,7 @@ def main():
     fact_in = clean_table(fact_in, columns_string=columns_string_main)
 
 #5.1 test parquet
+    export_parquet(dim_bene, STAGING_PARQUET_BE)
     dim_bene2 = extract_from_parquet(STAGING_PARQUET_BE)
 #    dim_pro2 = extract_phrm_convertparquet(dim_pro)
 #    fact_in2 = extract_phrm_convertparquet(fact_in)

@@ -4,3 +4,6 @@ import pandas as pd
 
 def export_csv(table, path):
     table.to_csv(path, index=False)
+
+def export_parquet(table, parquet_path):
+    table.to_parquet(parquet_path, index=False)
