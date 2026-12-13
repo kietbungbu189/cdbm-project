@@ -5,8 +5,8 @@ from src.config import RAW_CSV_PR
 from src. config import RAW_CSV_IN
 from src.config import RAW_CSV_OU
 from src.extract import extract_phrm
-from src.transform import star_schema
-from src.transform import connect_tables
+from src.validate import star_schema
+from src.validate import connect_tables
 from src.transform import clean_table
 import numpy as np
 from src.load import export_csv
@@ -19,7 +19,7 @@ from src.config import GENDER_MAPPING
 from src.config import RACE_MAPPING
 from src.config import RENALDISEASE_MAPPING
 from src.config import CHRONICDISEASE_MAPPING
-from src.analytics import investigate_erasedbypandas
+from src.validate import investigate_erasedbypandas
 from src.config import CLINICAL_CODE_MAPPING
 
 def main():
