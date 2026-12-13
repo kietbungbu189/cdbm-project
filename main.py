@@ -24,6 +24,7 @@ from src.config import CLINICAL_CODE_MAPPING
 from src.extract import extract_from_parquet
 from src.config import STAGING_PARQUET_BE
 from src.load import export_parquet
+from src.validate import investigate_erasedbypandas2
 
 def main():
 
@@ -138,9 +139,10 @@ def main():
     fact_ou = clean_table(fact_ou, columns_string=columns_string_main)
     fact_in = clean_table(fact_in, columns_string=columns_string_main)
 
-#5.1 test parquet
+#AFTER ALL CLEANING: test parquet
     export_parquet(dim_bene, STAGING_PARQUET_BE)
     dim_bene2 = extract_from_parquet(STAGING_PARQUET_BE)
+    investigate_erasedbypandas2(table=dim_bene, table_link_table=dim_bene2, unique_key_investigate_erasedbypandas='beneid', )
 #    dim_pro2 = extract_phrm_convertparquet(dim_pro)
 #    fact_in2 = extract_phrm_convertparquet(fact_in)
 #    fact_ou2 = extract_phrm_convertparquet(fact_ou)

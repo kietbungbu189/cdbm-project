@@ -74,6 +74,44 @@ def investigate_erasedbypandas(table, table_link, unique_key_investigate_erasedb
 #    suspected_columns = table.loc[:,raw_blanks<pandas_blanks]
     return suspected_columns, suspected_columns2
 
+def investigate_erasedbypandas2(table, table_link_table, unique_key_investigate_erasedbypandas):
+    table_raw = table_link_table
+    if not table_validation(table, table_raw, unique_key_investigate_erasedbypandas):
+        raise ValueError("data drifting")
+#Method 1
+#    this_is_to_do = (table_raw != "") & (table.isna())
+#    this_is_to_do2 = (table_raw != "") & (table.notna()) & (table_raw!=table.astype("str")) 
+#1.1
+#    for index, row in this_is_to_do.iterrows():
+#        if row.any():
+#            print(index)
+#    print(this_is_to_do.sum(axis=0))
+#    print(this_is_to_do2.sum(axis=0))
+#1.2
+#    suspected_columns = table.loc[:,this_is_to_do.any(axis=0)] 
+#    suspected_columns2 = table.loc[:,this_is_to_do2.any(axis=0)]   
+#    for column in suspected_columns2.columns:
+#        print(column)
+#        audit1 = table_raw.loc[this_is_to_do2[column], column].rename(f"raw{column}")
+#        audit2 = table.loc[this_is_to_do2[column], column].rename(f"converted{column}")
+#        print(pd.concat([audit1, audit2], axis=1).value_counts())
+#Method 2
+    raw_blanks = (table_raw.isna()).sum(axis=0)
+    pandas_blanks = (table.isna()).sum(axis=0)
+#:, + axis=0 compare each column from 1 to the next 
+    suspected_columns = table.loc[:,raw_blanks!=pandas_blanks]
+    
+    this_is_to_do2 = (table_raw.notna()) & (table.notna()) & (table_raw!=table)
+    print(this_is_to_do2.sum(axis=0))
+    suspected_columns2 = table.loc[:,this_is_to_do2.any(axis=0)]
+    for column in suspected_columns2.columns:
+        print(column)
+        audit1 = table_raw.loc[this_is_to_do2[column], column].rename(f"raw{column}")
+        audit2 = table.loc[this_is_to_do2[column], column].rename(f"converted{column}")
+        print(pd.concat([audit1, audit2], axis=1).value_counts())
+
+    return suspected_columns, suspected_columns2
+
 def dtypemap_schema_validation(table_dtypemapping, table):
     a = set(table_dtypemapping.keys())-set(table.columns)
     if a:
