@@ -25,8 +25,8 @@ from src.config import CLINICAL_CODE_MAPPING
 def main():
 
 #1 establish work
-    dim_bene = extract_phrm(RAW_CSV_BE, dtype_mapping=CLINICAL_CODE_MAPPING)
-    dim_pro = extract_phrm(RAW_CSV_PR, dtype_mapping=CLINICAL_CODE_MAPPING)
+    dim_bene = extract_phrm(RAW_CSV_BE)
+    dim_pro = extract_phrm(RAW_CSV_PR)
     fact_in = extract_phrm(RAW_CSV_IN, dtype_mapping=CLINICAL_CODE_MAPPING)
     fact_ou = extract_phrm(RAW_CSV_OU, dtype_mapping=CLINICAL_CODE_MAPPING)
 

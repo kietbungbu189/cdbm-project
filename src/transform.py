@@ -90,7 +90,7 @@ def clean_table(
             table[column] = table[column].astype("string").apply(lambda row: row.strip() if pd.notna(row) else row).replace(cleaning_map)
     elif columns_string:
         for column in columns_string:
-            table[column] = table[column].astype("string").apply(lambda row: row.strip() if pd.notna(row) else row)
+            table[column] = table[column].astype("string").str.strip()
 
 #method 2:
 #    cleanned_schools = []

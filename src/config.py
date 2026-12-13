@@ -32,7 +32,7 @@ CHRONICDISEASE_MAPPING = {
     2: "no"
 }
 CLINICAL_CODE_MAPPING = {
-    f"ClmDianogsisCode_{i}": "string"
+    f"ClmDiagnosisCode_{i}": "string"
     for i in range(1, 11)
 }
 CLINICAL_CODE_MAPPING.update( {
