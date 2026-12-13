@@ -29,6 +29,8 @@ from src.config import STAGING_PARQUET_OU
 from src.load import export_parquet
 from src.validate import investigate_erasedbypandas2
 from src.config import GEOGRAPHICAL_CODE_MAPPING
+from src.analytics import check_true_missing
+import matplotlib.pyplot as plt
 
 def main():
 
@@ -176,6 +178,15 @@ def main():
     investigate_erasedbypandas2(table=dim_pro, table_link_table=dim_pro2, unique_key_investigate_erasedbypandas='provider')
     investigate_erasedbypandas2(table=fact_in, table_link_table=fact_in2, unique_key_investigate_erasedbypandas='claimid')
     investigate_erasedbypandas2(table=fact_ou, table_link_table=fact_ou2, unique_key_investigate_erasedbypandas='claimid')
+
+#ANALYTICS:
+    all_tables = {
+        "dim_bene": dim_bene,
+        "dim_pro": dim_pro,
+        "fact_in": fact_in,
+        "fact_ou": fact_ou
+    }
+    check_true_missing(all_tables)
 
 if __name__ == "__main__":
     main()
