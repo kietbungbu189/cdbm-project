@@ -35,6 +35,16 @@ def main():
 #validate warehouse
     star_schema(dim_bene, dim_pro, fact_in, fact_ou, keyd1, keyd2, keyf11, keyf12, keyf21, keyf22)
 
+#validate
+    sus_columns1 = investigate_erasedbypandas(dim_bene, RAW_CSV_BE, 'BeneID')
+    print(sus_columns1)
+    sus_columns2 = investigate_erasedbypandas(dim_pro, RAW_CSV_PR, 'Provider')
+    print(sus_columns2)
+    sus_columns3 = investigate_erasedbypandas(fact_in, RAW_CSV_IN, 'ClaimID')
+    print(sus_columns3)
+    sus_columns4 = investigate_erasedbypandas(fact_ou, RAW_CSV_OU, 'ClaimID')
+    print(sus_columns4)
+
     dim_bene = clean_table(dim_bene)
     dim_pro = clean_table(dim_pro)
     fact_in = clean_table(fact_in)
@@ -51,16 +61,6 @@ def main():
 #        print(f"item size: {table.memory_usage(deep=True)}")
 #        print(f"type: {type(table)}")
 #        print(f"missing value: {table.isna().sum()}")
-
-#validate
-    sus_columns1 = investigate_erasedbypandas(dim_bene, RAW_CSV_BE, 'BeneID')
-    print(sus_columns1)
-    sus_columns2 = investigate_erasedbypandas(dim_pro, RAW_CSV_PR, 'Provider')
-    print(sus_columns2)
-    sus_columns3 = investigate_erasedbypandas(fact_in, RAW_CSV_IN, 'ClaimID')
-    print(sus_columns3)
-    sus_columns4 = investigate_erasedbypandas(fact_ou, RAW_CSV_OU, 'ClaimID')
-    print(sus_columns4)
 
 #3Datetime:
 #3.1 dim_beneficiary

@@ -47,9 +47,10 @@ def investigate_erasedbypandas(table, table_link, unique_key_investigate_erasedb
 #Method 1
     this_is_to_do = (table_raw != "") & (table.isna())
 #1.1
-    for index, row in this_is_to_do.iterrows():
-        if row.any():
-            print(index)
+#    for index, row in this_is_to_do.iterrows():
+#        if row.any():
+#            print(index)
+    print(this_is_to_do.sum(axis=0))
 #1.2
     suspected_columns = table.loc[:,this_is_to_do.any(axis=0)]    
 #Method 2
